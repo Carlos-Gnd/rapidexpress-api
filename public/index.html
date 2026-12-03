@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidExpress</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="barra">
+    <div class="contenedor">
+        <strong>RapidExpress El Salvador</strong>
+        <span>Carlos Granados - René Pacheco</span>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <div class="menu">
+        <button class="active" data-seccion="clientes">Clientes</button>
+        <button data-seccion="repartidores">Repartidores</button>
+        <button data-seccion="envios">Envíos</button>
+        <button data-seccion="busquedas">Búsquedas</button>
+    </div>
+
+    <!-- Clientes -->
+    <section id="clientes" class="activa">
+        <div class="tarjeta">
+            <h5 class="titulo">Registrar cliente</h5>
+            <form class="campos formulario">
+                <input type="hidden" name="id">
+                <div class="campo"><label>Código</label><input name="codigo" placeholder="CLI-010" required></div>
+                <div class="campo"><label>Nombre completo</label><input name="nombre_completo" required></div>
+                <div class="campo"><label>DUI</label><input name="dui" placeholder="01234567-8" pattern="[0-9]{8}-[0-9]" required></div>
+                <div class="campo"><label>Teléfono</label><input name="telefono" required></div>
+                <div class="campo"><label>Correo</label><input name="correo" type="email" required></div>
+                <div class="campo"><label>Departamento</label><input name="departamento" required></div>
+                <div class="campo"><label>Municipio</label><input name="municipio" required></div>
+                <div class="campo"><label>Colonia</label><input name="colonia" required></div>
+                <div class="campo"><label>Detalle</label><input name="detalle" required></div>
+                <div class="acciones">
+                    <button class="btn btn-primario" type="submit">Guardar</button>
+                    <button class="btn btn-secundario limpiar" type="button">Limpiar</button>
+                </div>
+            </form>
+        </div>
+        <div class="tarjeta">
+            <h5>Clientes registrados</h5>
+            <div class="tabla-wrap"><table>
+                <thead><tr><th>Código</th><th>Nombre</th><th>DUI</th><th>Teléfono</th><th>Departamento</th><th>Municipio</th><th></th></tr></thead>
+                <tbody class="tabla"></tbody>
+            </table></div>
+        </div>
+    </section>
+
+    <!-- Repartidores -->
+    <section id="repartidores">
+        <div class="tarjeta">
+            <h5 class="titulo">Registrar repartidor</h5>
+            <form class="campos formulario">
+                <input type="hidden" name="id">
+                <div class="campo"><label>Código</label><input name="codigo" placeholder="REP-010" required></div>
+                <div class="campo"><label>Nombre</label><input name="nombre" required></div>
+                <div class="campo"><label>Licencia</label><input name="licencia" required></div>
+                <div class="campo"><label>Teléfono</label><input name="telefono" required></div>
+                <div class="campo"><label>Activo</label>
+                    <select name="activo"><option value="true">Sí</option><option value="false">No</option></select></div>
+                <div class="campo ancho"><label>Zonas asignadas</label>
+                    <input name="zonas" required
+                           placeholder="San Salvador: Soyapango, Ilopango; La Libertad: Santa Tecla">
+                    <div class="ayuda">Formato: Departamento: municipio, municipio; Otro departamento: municipio</div></div>
+                <div class="acciones">
+                    <button class="btn btn-primario" type="submit">Guardar</button>
+                    <button class="btn btn-secundario limpiar" type="button">Limpiar</button>
+                </div>
+            </form>
+        </div>
+        <div class="tarjeta">
+            <h5>Repartidores registrados</h5>
+            <div class="tabla-wrap"><table>
+                <thead><tr><th>Código</th><th>Nombre</th><th>Licencia</th><th>Teléfono</th><th>Activo</th><th>Zonas</th><th></th></tr></thead>
+                <tbody class="tabla"></tbody>
+            </table></div>
+        </div>
+    </section>
+
+    <!-- Envíos -->
+    <section id="envios">
+        <div class="tarjeta">
+            <h5 class="titulo">Registrar envío</h5>
+            <form class="campos formulario">
+                <input type="hidden" name="id">
+                <div class="campo"><label>Código de rastreo</label><input name="codigo_rastreo" placeholder="RE-2026-000020" required></div>
+                <div class="campo"><label>Cliente</label><select name="id_cliente" required></select></div>
+                <div class="campo"><label>Repartidor</label><select name="id_repartidor" required></select></div>
+                <div class="campo"><label>Ruta</label><select name="id_ruta" required></select></div>
+                <div class="campo"><label>Fecha de envío</label><input name="fecha_envio" type="date" required></div>
+                <div class="campo"><label>Estado</label>
+                    <select name="estado_actual">
+                        <option>pendiente</option><option>en ruta</option><option>entregado</option><option>devuelto</option>
+                    </select></div>
+                <div class="campo"><label>Departamento destino</label><input name="departamento" required></div>
+                <div class="campo"><label>Municipio</label><input name="municipio" required></div>
+                <div class="campo"><label>Colonia</label><input name="colonia" required></div>
+                <div class="campo"><label>Detalle</label><input name="detalle" required></div>
+                <div class="campo"><label>Peso (kg)</label><input name="peso_kg" type="number" min="0" step="0.01" required></div>
+                <div class="campo"><label>Costo de envío ($)</label><input name="costo_envio" type="number" min="0" step="0.01" required></div>
+                <div class="acciones">
+                    <button class="btn btn-primario" type="submit">Guardar</button>
+                    <button class="btn btn-secundario limpiar" type="button">Limpiar</button>
+                </div>
+            </form>
+        </div>
+        <div class="tarjeta">
+            <h5>Envíos registrados</h5>
+            <div class="tabla-wrap"><table>
+                <thead><tr><th>Rastreo</th><th>Cliente</th><th>Repartidor</th><th>Fecha</th><th>Destino</th><th>Costo</th><th>Estado</th><th></th></tr></thead>
+                <tbody class="tabla"></tbody>
+            </table></div>
+        </div>
+    </section>
+
+    <!-- Búsquedas -->
+    <section id="busquedas">
+
+        <div class="tarjeta">
+            <h5>1. Envíos pendientes o en ruta</h5>
+            <form class="filtros busqueda" data-url="/api/busquedas/envios" data-cols="codigo_rastreo,estado_actual,direccion_destino.departamento,direccion_destino.municipio,costo_envio">
+                <div class="campo"><select name="estado"><option value="">Pendiente y en ruta</option><option>pendiente</option><option>en ruta</option></select></div>
+                <div class="campo"><input name="departamento" placeholder="Departamento"></div>
+                <div class="campo"><input name="costoMin" type="number" step="0.01" placeholder="Costo mín."></div>
+                <div class="campo"><input name="costoMax" type="number" step="0.01" placeholder="Costo máx."></div>
+                <div class="campo botones"><button class="btn btn-primario">Buscar</button><button type="button" class="btn btn-secundario limpiar-busqueda">Limpiar</button></div>
+            </form>
+            <div class="resultado"></div>
+        </div>
+
+        <div class="tarjeta">
+            <h5>2. Repartidores disponibles por zona</h5>
+            <form class="filtros busqueda" data-url="/api/busquedas/repartidores-disponibles" data-cols="codigo,nombre,telefono,activo,zonas_asignadas">
+                <div class="campo"><input name="departamento" placeholder="Departamento"></div>
+                <div class="campo"><input name="municipio" placeholder="Municipio"></div>
+                <div class="campo"><select name="activo"><option value="true">Disponibles (activos)</option><option value="false">No disponibles</option></select></div>
+                <div class="campo botones"><button class="btn btn-primario">Buscar</button><button type="button" class="btn btn-secundario limpiar-busqueda">Limpiar</button></div>
+            </form>
+            <div class="resultado"></div>
+        </div>
+
+        <div class="tarjeta">
+            <h5>3. Pagos que requieren revisión</h5>
+            <form class="filtros busqueda" data-url="/api/busquedas/pagos-revision" data-cols="codigo,estado_pago,monto,metodo_pago,fecha">
+                <div class="campo"><select name="estado"><option value="">Pendiente y fallido</option><option>pendiente</option><option>fallido</option></select></div>
+                <div class="campo"><input name="montoMin" type="number" step="0.01" placeholder="Monto mín."></div>
+                <div class="campo"><input name="montoMax" type="number" step="0.01" placeholder="Monto máx."></div>
+                <div class="campo"><select name="metodo"><option value="">Todos los métodos</option><option>tarjeta</option><option>efectivo</option><option>contra entrega</option></select></div>
+                <div class="campo botones"><button class="btn btn-primario">Buscar</button><button type="button" class="btn btn-secundario limpiar-busqueda">Limpiar</button></div>
+            </form>
+            <div class="resultado"></div>
+        </div>
+
+        <div class="tarjeta">
+            <h5>4. Clientes con mayor cantidad de envíos y costos acumulados</h5>
+            <form class="filtros busqueda" data-url="/api/busquedas/clientes-top" data-cols="codigo,nombre,total_envios,costo_acumulado">
+                <div class="campo"><input name="minEnvios" type="number" min="1" placeholder="Mínimo de envíos"></div>
+                <div class="campo botones"><button class="btn btn-primario">Buscar</button><button type="button" class="btn btn-secundario limpiar-busqueda">Limpiar</button></div>
+            </form>
+            <div class="resultado"></div>
+        </div>
+
+        <div class="tarjeta">
+            <h5>5. Repartidores con alto volumen de entregas</h5>
+            <form class="filtros busqueda" data-url="/api/busquedas/repartidores-top" data-cols="codigo,nombre,activo,entregas">
+                <div class="campo"><input name="minEntregas" type="number" min="1" placeholder="Mínimo de entregas"></div>
+                <div class="campo botones"><button class="btn btn-primario">Buscar</button><button type="button" class="btn btn-secundario limpiar-busqueda">Limpiar</button></div>
+            </form>
+            <div class="resultado"></div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+// Utilidades
+const escapar = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const fecha = (v) => v ? String(v).slice(0, 10) : "";
+
+async function pedir(url, opciones) {
+    const r = await fetch(url, opciones);
+    const datos = await r.json();
+    if (!r.ok) throw new Error(datos.error || "Error en la solicitud");
+    return datos;
+}
+
+const enviar = (metodo, url, cuerpo) => pedir(url, {
+    method: metodo,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cuerpo)
+});
+
+// Convierte el texto de zonas en un arreglo
+function leerZonas(texto) {
+    return texto.split(";").map(z => z.trim()).filter(Boolean).map(z => {
+        const [departamento, municipios] = z.split(":");
+        return { departamento: departamento.trim(),
+                 municipios: (municipios || "").split(",").map(m => m.trim()).filter(Boolean) };
+    });
+}
+
+// Listas para llenar los selectores de envíos
+let clientes = [], repartidores = [], rutas = [];
+const nombreCliente = (id) => (clientes.find(c => c._id === id) || {}).nombre_completo || id;
+const nombreRepartidor = (id) => (repartidores.find(r => r._id === id) || {}).nombre || id;
+
+// Configuración de los 3 CRUD
+const modulos = {
+    clientes: {
+        api: "/api/clientes", nombre: "cliente",
+        fila: c => [c.codigo, c.nombre_completo, c.dui, c.telefono, c.direccion.departamento, c.direccion.municipio],
+        aBody: f => ({ codigo: f.codigo, nombre_completo: f.nombre_completo, dui: f.dui, telefono: f.telefono,
+            correo: f.correo, direccion: { departamento: f.departamento, municipio: f.municipio,
+            colonia: f.colonia, detalle: f.detalle } }),
+        aForm: c => ({ ...c, ...c.direccion })
+    },
+    repartidores: {
+        api: "/api/repartidores", nombre: "repartidor",
+        fila: r => [r.codigo, r.nombre, r.licencia, r.telefono, r.activo ? "Sí" : "No",
+            r.zonas_asignadas.map(z => z.departamento + " (" + z.municipios.join(", ") + ")").join("; ")],
+        aBody: f => ({ codigo: f.codigo, nombre: f.nombre, licencia: f.licencia, telefono: f.telefono,
+            activo: f.activo === "true", zonas_asignadas: leerZonas(f.zonas) }),
+        aForm: r => ({ ...r, activo: String(r.activo),
+            zonas: r.zonas_asignadas.map(z => z.departamento + ": " + z.municipios.join(", ")).join("; ") })
+    },
+    envios: {
+        api: "/api/envios", nombre: "envío",
+        fila: e => [e.codigo_rastreo, nombreCliente(e.id_cliente), nombreRepartidor(e.id_repartidor),
+            fecha(e.fecha_envio), e.direccion_destino.departamento + " / " + e.direccion_destino.municipio,
+            "$" + e.costo_envio, e.estado_actual],
+        aBody: f => ({ codigo_rastreo: f.codigo_rastreo, id_cliente: f.id_cliente, id_repartidor: f.id_repartidor,
+            id_ruta: f.id_ruta, fecha_envio: f.fecha_envio, estado_actual: f.estado_actual,
+            peso_kg: Number(f.peso_kg), costo_envio: Number(f.costo_envio),
+            direccion_destino: { departamento: f.departamento, municipio: f.municipio,
+            colonia: f.colonia, detalle: f.detalle } }),
+        aForm: e => ({ ...e, fecha_envio: fecha(e.fecha_envio), ...e.direccion_destino })
+    }
+};
+
+// Funciones de cada CRUD
+function iniciarModulo(clave) {
+    const m = modulos[clave];
+    const seccion = document.getElementById(clave);
+    const form = seccion.querySelector(".formulario");
+    const tabla = seccion.querySelector(".tabla");
+    const titulo = seccion.querySelector(".titulo");
+    m.lista = [];
+
+    m.cargar = async () => {
+        m.lista = await pedir(m.api);
+        tabla.innerHTML = m.lista.map(d => "<tr>" +
+            m.fila(d).map(v => "<td>" + escapar(v) + "</td>").join("") +
+            `<td class="acciones-fila">
+                <button class="btn btn-aviso btn-chico" data-editar="${d._id}">Editar</button>
+                <button class="btn btn-peligro btn-chico" data-eliminar="${d._id}">Eliminar</button>
+            </td></tr>`).join("");
+    };
+
+    const limpiar = () => {
+        form.reset();
+        form.elements.id.value = "";
+        titulo.textContent = "Registrar " + m.nombre;
+    };
+
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const f = Object.fromEntries(new FormData(form));
+        const id = f.id;
+        try {
+            await enviar(id ? "PUT" : "POST", id ? m.api + "/" + id : m.api, m.aBody(f));
+            limpiar();
+            await recargarTodo();
+        } catch (error) { alert(error.message); }
+    });
+
+    seccion.querySelector(".limpiar").addEventListener("click", limpiar);
+
+    tabla.addEventListener("click", async e => {
+        const idEditar = e.target.dataset.editar, idEliminar = e.target.dataset.eliminar;
+        if (idEditar) {
+            const valores = m.aForm(m.lista.find(d => d._id === idEditar));
+            for (const campo of form.elements) {
+                if (campo.name && valores[campo.name] !== undefined) campo.value = valores[campo.name];
+            }
+            form.elements.id.value = idEditar;
+            titulo.textContent = "Actualizar " + m.nombre;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        if (idEliminar && confirm("¿Desea eliminar este " + m.nombre + "?")) {
+            try {
+                await pedir(m.api + "/" + idEliminar, { method: "DELETE" });
+                await recargarTodo();
+            } catch (error) { alert(error.message); }
+        }
+    });
+}
+
+function llenarSelectores() {
+    const llenar = (nombre, lista, texto) => {
+        const sel = document.querySelector('#envios [name="' + nombre + '"]');
+        const actual = sel.value;
+        sel.innerHTML = lista.map(d => `<option value="${d._id}">${escapar(texto(d))}</option>`).join("");
+        if (actual) sel.value = actual;
+    };
+    llenar("id_cliente", clientes, c => c.codigo + " - " + c.nombre_completo);
+    llenar("id_repartidor", repartidores, r => r.codigo + " - " + r.nombre);
+    llenar("id_ruta", rutas, r => r.codigo + " - " + r.nombre_ruta);
+}
+
+async function recargarTodo() {
+    await Promise.all([modulos.clientes.cargar(), modulos.repartidores.cargar()]);
+    clientes = modulos.clientes.lista;
+    repartidores = modulos.repartidores.lista;
+    rutas = await pedir("/api/rutas");
+    llenarSelectores();
+    await modulos.envios.cargar();
+}
+
+// Búsquedas
+function valorCelda(d, ruta) {
+    let v = ruta.split(".").reduce((o, k) => (o == null ? o : o[k]), d);
+    if (Array.isArray(v)) v = v.map(z => z.departamento ? z.departamento + " (" + z.municipios.join(", ") + ")" : z).join("; ");
+    if (typeof v === "boolean") v = v ? "Sí" : "No";
+    if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v)) v = fecha(v);
+    return v;
+}
+
+document.querySelectorAll(".busqueda").forEach(form => {
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const salida = form.parentElement.querySelector(".resultado");
+        const params = new URLSearchParams();
+        for (const [k, v] of new FormData(form)) if (v !== "") params.append(k, v);
+
+        try {
+            const datos = await pedir(form.dataset.url + "?" + params);
+            const cols = form.dataset.cols.split(",");
+            if (!datos.length) { salida.innerHTML = '<div class="alerta">Sin resultados.</div>'; return; }
+            salida.innerHTML = '<div class="tabla-wrap"><table><thead><tr>' +
+                cols.map(c => "<th>" + escapar(c.split(".").pop().replace(/_/g, " ")) + "</th>").join("") +
+                "</tr></thead><tbody>" +
+                datos.map(d => "<tr>" + cols.map(c => "<td>" + escapar(valorCelda(d, c)) + "</td>").join("") + "</tr>").join("") +
+                "</tbody></table></div><small class='nota'>" + datos.length + " resultado(s)</small>";
+        } catch (error) {
+            salida.innerHTML = '<div class="alerta alerta-error">' + escapar(error.message) + "</div>";
+        }
+    });
+});
+
+document.querySelectorAll(".limpiar-busqueda").forEach(boton => {
+    boton.addEventListener("click", () => {
+        const form = boton.closest("form");
+        form.reset();
+        form.parentElement.querySelector(".resultado").innerHTML = "";
+    });
+});
+
+// Navegación
+document.querySelectorAll("[data-seccion]").forEach(boton => {
+    boton.addEventListener("click", () => {
+        document.querySelectorAll("section").forEach(s => s.classList.toggle("activa", s.id === boton.dataset.seccion));
+        document.querySelectorAll("[data-seccion]").forEach(b => b.classList.toggle("active", b === boton));
+    });
+});
+
+Object.keys(modulos).forEach(iniciarModulo);
+recargarTodo().catch(e => alert("No se pudo cargar los datos: " + e.message));
+</script>
+
+</body>
+</html>
