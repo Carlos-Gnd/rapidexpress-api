@@ -1,0 +1,9 @@
+services:
+  aplication:
+    build: .
+    container_name: U20240579-U20240844
+    ports:
+      - "9034:9034"
+    env_file:
+      - .env
+    restart: unless-stopped
